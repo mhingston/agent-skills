@@ -357,6 +357,18 @@ For long-running workflows, bounded context should come from semantically
 sufficient current state plus targeted evidence, not naive transcript truncation
 or generic compression alone.
 
+### Specialise repeated workflows deliberately
+
+When a reusable worker or workflow repeatedly receives the same repository,
+stage, policy, tool contract, or environment setup, consider specialising it
+before execution rather than rediscovering those inputs on every run. Keep
+task-specific evidence, mutable state, and semantic judgement dynamic; treat
+the generated worker as a reproducible residual configuration, not as a new
+authority boundary. Read
+[`references/agent-specialisation.md`](references/agent-specialisation.md)
+for static/dynamic classification, invalidation, safety, and matched evaluation
+guidance.
+
 ## 10. Design observability around decisions and effects
 
 A useful trace should let an operator reconstruct what happened without trusting
