@@ -331,8 +331,7 @@ effect.
 
 ## 9. Make context construction deliberate
 
-Treat effective prompts, policies, tool descriptions, schemas, retrieved evidence,
-and context-reduction logic as application behaviour. Specify:
+Treat effective prompts, policies, tool descriptions, schemas, retrieved evidence, and context-reduction logic as application behaviour. See [the agent specialisation reference](references/agent-specialisation.md) for precomputing stable workflow or worker context. Specify:
 
 - canonical sources and their versions;
 - authority and freshness rules;
