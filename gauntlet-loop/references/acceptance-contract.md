@@ -175,6 +175,47 @@ For prose, they might include:
 
 Every mandatory criterion must map to at least one verification route while retaining its canonical source identifier when one exists.
 
+For material criteria, keep source provenance and interpretation separately
+visible. A compact record should make it possible for a fresh verifier to answer
+"what was actually required, who or what authorized this interpretation, and
+which version was accepted?" without relying on the producer's narrative.
+
+| Field | Purpose |
+| --- | --- |
+| `ID` | Stable canonical source ID, or a local `R#` only when none exists |
+| `Source wording` | Verbatim requirement text, or a precise locator and faithful excerpt |
+| `Interpretation` | Approved operational meaning, distinct from source wording |
+| `Authority` | Source owner or accountable decision that approved clarification |
+| `Source version` | Revision, version, timestamp, or snapshot digest |
+| `Verification` | Route, evidence expected, and candidate state to which proof applies |
+
+Do not treat an agent's paraphrase, implementation plan, or test name as an
+approved interpretation. If a material ambiguity is resolved, retain the
+clarification and its authority rather than overwriting the original wording.
+
+### Evidence freshness and selective invalidation
+
+Verification evidence is valid only for the exact candidate state and relevant
+inputs it observed. Record the candidate revision or deterministic state
+fingerprint, plus the criterion(s), files/surfaces, fixtures, configuration, and
+environment on which the result depends when these can be identified.
+
+When a candidate changes, do not automatically discard every result or carry
+every result forward. Compare the change against each evidence dependency:
+
+- retain evidence only when the changed state cannot affect the observed
+  criterion or its relevant inputs;
+- mark evidence stale when the change touches a dependency, changes a shared
+  contract, alters an environment/input, or makes the prior observation
+  otherwise non-representative;
+- rerun the smallest set of affected checks, then repeat integrated verification
+  where interactions or shared behaviour could have changed;
+- record the reason for retaining or invalidating evidence when the dependency
+  is uncertain.
+
+If dependency impact cannot be established, treat the evidence as stale rather
+than assuming it remains valid. A previous pass is not a pass for a new state.
+
 Every work item must state which criteria it contributes to.
 
 When a material criterion uses a proxy signal, its objective and applicable

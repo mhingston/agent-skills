@@ -89,6 +89,44 @@ canonical identifier merely to fit the loop. For every material criterion record
 
 Do not invent missing product intent merely to make the contract complete.
 
+### Preserve requirement provenance
+
+For every material criterion, keep the accepted source wording distinct from any
+normalized interpretation used to make it verifiable. Record:
+
+- the stable criterion ID (preserving a canonical source ID where one exists);
+- the original source wording, or a precise source locator when verbatim capture
+  is impractical;
+- the approved operational interpretation, stated separately;
+- the source version, revision, or snapshot identity;
+- any clarification or decision that authorized a material interpretation.
+
+Never silently rewrite ambiguous source text into a stronger, narrower, or more
+convenient requirement. If an interpretation could change the outcome, obtain
+the accountable clarification before implementation. The interpretation helps
+make the requirement testable; it does not replace or outrank its source.
+
+### Independent acceptance verification
+
+When the work is consequential and the harness supports a genuinely fresh
+verifier, separate acceptance verification from production. Give the verifier
+the immutable acceptance contract, exact candidate identity, relevant artefact
+or executable environment, and the tools needed to inspect or exercise it.
+Withhold the producer's plan, self-assessment, completion claims, and persuasive
+narrative unless a specific item is itself part of the evidence.
+
+The verifier should reconstruct what the candidate actually does from the
+candidate and observable behaviour, then judge each criterion against the
+accepted source and its approved interpretation. It must not infer missing
+requirements from the implementation or reward similarity to the producer's
+explanation. If the harness cannot provide meaningful context separation, use
+an ordinary independent critic and state that limitation; do not label the
+verification blind.
+
+This is an additional acceptance check, not a mandatory extra agent for every
+task. Use it where producer anchoring could materially weaken the result and
+where the evidence justifies the cost.
+
 ### Acceptance-source gate
 
 Return `Blocked` before implementation when:
