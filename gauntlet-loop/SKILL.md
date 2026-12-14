@@ -89,6 +89,16 @@ canonical identifier merely to fit the loop. For every material criterion record
 
 Do not invent missing product intent merely to make the contract complete.
 
+### Preserve provenance and verify independently
+
+Keep original requirement wording distinct from approved interpretations, including
+the authority and source revision for material clarifications. For consequential
+work, use a genuinely fresh acceptance verifier when the harness supports it;
+withhold producer claims and narrative. If context separation is unavailable, use
+an ordinary independent critic and state the limitation. See
+[references/acceptance-contract.md](references/acceptance-contract.md) for the
+provenance fields and verification rules.
+
 ### Acceptance-source gate
 
 Return `Blocked` before implementation when:
